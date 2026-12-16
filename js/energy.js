@@ -1,4 +1,4 @@
-/* EnergyLab maths: electricity bills on slab tariffs, rooftop solar, battery backup and running-cost
+/* JB Energy maths: electricity bills on slab tariffs, rooftop solar, battery backup and running-cost
    comparison. No page code here, so it can be tested on its own with Node. */
 (function (root) {
   'use strict';

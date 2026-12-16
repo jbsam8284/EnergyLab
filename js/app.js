@@ -1,4 +1,4 @@
-/* EnergyLab app: screens, saving and reports. The maths lives in energy.js, the data in templates.js. */
+/* JB Energy app: screens, saving and reports. The maths lives in energy.js, the data in templates.js. */
 (function () {
   'use strict';
 
@@ -466,14 +466,14 @@
 
   function renderHome() {
     current.d = null;
-    document.title = 'EnergyLab';
+    document.title = 'JB Energy';
     var list = items.slice().sort(function (a, b) { return a.updated < b.updated ? 1 : -1; });
     var html = [];
     html.push('<section class="hero"><h1>Electricity, solar and batteries, worked out in rupees.</h1>' +
       '<p>Work out your bill on the real slab tariff, size rooftop solar and see when it pays back, find how long an inverter battery lasts in a power cut, and compare the running cost of electric and petrol, or solar and grid.</p>' +
       '<div class="hero-actions"><button type="button" class="primary" data-act="new" data-t="custom">New energy study</button>' +
       '<button type="button" class="secondary" data-act="import">Open a study file</button></div></section>');
-    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install EnergyLab</strong>' +
+    html.push('<section class="install-banner" id="install-banner" hidden><div><strong>Install JB Energy</strong>' +
       '<p>Add it to your home screen. It works without internet, on a site visit too.</p></div>' +
       '<button type="button" class="primary" id="install-main">Install app</button></section>');
     if (list.length) {
@@ -492,24 +492,24 @@
       html.push('<li><button type="button" class="template" data-act="new" data-t="' + t.id + '"><span class="t-mark" aria-hidden="true">' + esc(t.mark) + '</span>' +
         '<strong>' + esc(t.title) + '</strong><span class="muted small">' + esc(t.blurb) + '</span></button></li>');
     });
-    html.push('</ul><p class="footnote">Your studies are saved on this device only. Nothing is sent anywhere. Tariffs and prices are December 2026 values; check them against your own bill and quotes. <a href="#/about">How EnergyLab works</a></p>');
+    html.push('</ul><p class="footnote">Your studies are saved on this device only. Nothing is sent anywhere. Tariffs and prices are December 2026 values; check them against your own bill and quotes. <a href="#/about">How JB Energy works</a></p>');
     main.innerHTML = html.join('');
     refreshInstall();
   }
 
   function renderAbout() {
     current.d = null;
-    document.title = 'How it works · EnergyLab';
-    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All studies</a></p><h1>How EnergyLab works</h1>' +
-      '<h2>The bill</h2><p>A slab tariff charges each month’s units in bands. Up to a set number of units the bands add up (telescopic): with KSEB’s domestic tariff the first 50 units are charged at the lowest rate, the next 50 at the next rate, and so on up to 250. Above that limit the tariff is non-telescopic: every unit in the month is charged at the rate of the band the total falls in. That is why one unit over 250 can add hundreds of rupees. EnergyLab adds the fixed charge for the band (or per kW of connected load), electricity duty as a percentage of the energy charge, a fuel surcharge per unit and meter rent. Every rate can be edited, so any state’s tariff can be entered.</p>' +
+    document.title = 'How it works · JB Energy';
+    main.innerHTML = '<article class="prose"><p><a href="#/" class="back">← All studies</a></p><h1>How JB Energy works</h1>' +
+      '<h2>The bill</h2><p>A slab tariff charges each month’s units in bands. Up to a set number of units the bands add up (telescopic): with KSEB’s domestic tariff the first 50 units are charged at the lowest rate, the next 50 at the next rate, and so on up to 250. Above that limit the tariff is non-telescopic: every unit in the month is charged at the rate of the band the total falls in. That is why one unit over 250 can add hundreds of rupees. JB Energy adds the fixed charge for the band (or per kW of connected load), electricity duty as a percentage of the energy charge, a fuel surcharge per unit and meter rent. Every rate can be edited, so any state’s tariff can be entered.</p>' +
       '<h2>Rooftop solar</h2><p>Output is the panel size times the units each kW makes per day in each month, times the days in the month, falling by the yearly panel degradation. The default for Kerala comes from PVGIS (European Commission Joint Research Centre), ERA5 data, for Thiruvananthapuram with a 10° tilt and 14% system losses.</p>' +
       '<p>With <strong>net metering</strong>, each month’s output is set against that month’s use; any surplus is carried forward as banked units, and whatever is left at the end of the settlement year (April to March) is paid for at the export rate. With <strong>net billing</strong>, units used while the sun shines save the full tariff, and every exported unit is paid at the export rate with no banking; the share of use in daylight hours decides the split. The fixed charges stay in both cases.</p>' +
-      '<p>Each year’s saving is the bill without solar less the bill with solar, less upkeep and, in the replacement year, a new inverter. Bills rise by the tariff increase you set. From these cash flows EnergyLab works out the simple payback, the payback with money discounted at your rate, the net present value, the internal rate of return (the interest rate that would make the investment break even) and the cost of each solar unit over the system’s life (levelised cost). The PM Surya Ghar subsidy for homes is ₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW, at most ₹78,000.</p>' +
-      '<p>EnergyLab also runs the whole calculation for every size from 0.5 kW upwards in half-kW steps to find the size with the best return, and changes one assumption at a time to show which matters most (the tornado chart).</p>' +
-      '<h2>Battery backup</h2><p>The battery bank stores ampere-hours × volts. The inverter draws the load divided by its efficiency. For lithium batteries the backup is the usable share of the stored energy divided by that draw. Lead-acid batteries give less than their rated capacity when drained quickly; EnergyLab uses Peukert’s law, <var>t</var> = <var>H</var>(<var>C</var>/(<var>I H</var>))<sup><var>k</var></sup>, with the 20-hour rating <var>H</var> and exponent <var>k</var> (about 1.1 to 1.3 for tubular batteries), times the usable depth of discharge and the battery’s health. The inverter can carry its VA rating times the power factor in watts. Recharging time is the ampere-hours drawn, divided by the charging efficiency (80% lead-acid, 95% lithium), divided by the charging current, with extra time for the slow final stage of a lead-acid battery.</p>' +
-      '<h2>Running-cost comparison</h2><p>Each option has a price to buy, any subsidy, the energy it uses for each km or hour, upkeep and parts that need replacing. Fuel and electricity prices rise each year by the rate you set. The running totals show when a dearer-to-buy option catches up. When an electric option is charged at home, EnergyLab can charge its units on your home tariff: the cost is the bill with the extra units less the bill without them, so a slab jump is counted.</p>' +
+      '<p>Each year’s saving is the bill without solar less the bill with solar, less upkeep and, in the replacement year, a new inverter. Bills rise by the tariff increase you set. From these cash flows JB Energy works out the simple payback, the payback with money discounted at your rate, the net present value, the internal rate of return (the interest rate that would make the investment break even) and the cost of each solar unit over the system’s life (levelised cost). The PM Surya Ghar subsidy for homes is ₹30,000 per kW for the first 2 kW and ₹18,000 for the third kW, at most ₹78,000.</p>' +
+      '<p>JB Energy also runs the whole calculation for every size from 0.5 kW upwards in half-kW steps to find the size with the best return, and changes one assumption at a time to show which matters most (the tornado chart).</p>' +
+      '<h2>Battery backup</h2><p>The battery bank stores ampere-hours × volts. The inverter draws the load divided by its efficiency. For lithium batteries the backup is the usable share of the stored energy divided by that draw. Lead-acid batteries give less than their rated capacity when drained quickly; JB Energy uses Peukert’s law, <var>t</var> = <var>H</var>(<var>C</var>/(<var>I H</var>))<sup><var>k</var></sup>, with the 20-hour rating <var>H</var> and exponent <var>k</var> (about 1.1 to 1.3 for tubular batteries), times the usable depth of discharge and the battery’s health. The inverter can carry its VA rating times the power factor in watts. Recharging time is the ampere-hours drawn, divided by the charging efficiency (80% lead-acid, 95% lithium), divided by the charging current, with extra time for the slow final stage of a lead-acid battery.</p>' +
+      '<h2>Running-cost comparison</h2><p>Each option has a price to buy, any subsidy, the energy it uses for each km or hour, upkeep and parts that need replacing. Fuel and electricity prices rise each year by the rate you set. The running totals show when a dearer-to-buy option catches up. When an electric option is charged at home, JB Energy can charge its units on your home tariff: the cost is the bill with the extra units less the bill without them, so a slab jump is counted.</p>' +
       '<h2>Carbon dioxide</h2><p>Grid electricity is counted at about 0.72 kg of CO₂ per unit (CEA CO₂ baseline database, which you can edit), petrol at 2.31 kg and diesel at 2.68 kg per litre.</p>' +
-      '<p class="muted">EnergyLab gives estimates from the figures you enter. Tariffs, subsidies and settlement rules change; check them with your electricity board and get quotations before you buy.</p></article>';
+      '<p class="muted">JB Energy gives estimates from the figures you enter. Tariffs, subsidies and settlement rules change; check them with your electricity board and get quotations before you buy.</p></article>';
   }
 
   function itemHeader(d, step) {
@@ -531,7 +531,7 @@
   }
   function renderItem(d, step) {
     current.d = d; current.step = step;
-    document.title = d.title + ' · EnergyLab';
+    document.title = d.title + ' · JB Energy';
     main.innerHTML = itemHeader(d, step) + '<div id="step" class="step"></div>' + stepNav(d, step);
     renderStep();
     var act = main.querySelector('.tab.active');
@@ -867,7 +867,7 @@
   }
   function reportBody(d) {
     var parts = [], secs = SECTIONS.filter(function (x) { return d.sections[x[0]]; });
-    parts.push('<header class="r-head"><p class="r-brand">EnergyLab report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(secs.map(function (x) { return SECTION_NAMES[x[0]]; }).join(', ')) + '</p></header>');
+    parts.push('<header class="r-head"><p class="r-brand">JB Energy report</p><h1>' + esc(d.title) + '</h1><p class="muted">' + esc(dateText(new Date().toISOString())) + ' · ' + esc(secs.map(function (x) { return SECTION_NAMES[x[0]]; }).join(', ')) + '</p></header>');
     parts.push('<section><h2>Summary</h2>' + overviewCards(d, true).replace(/<section class="card ov">/g, '<div class="r-block">').replace(/<\/section>/g, '</div>') + '</section>');
     function sec(title, html) { parts.push('<section><h2>' + esc(title) + '</h2>' + html.replace(/<section class="card">/g, '<div>').replace(/<\/section>/g, '</div>').replace(/<h2>[^<]*<\/h2>/, '') + '</section>'); }
     if (d.sections.use && d.use.mode === 'loads') {
@@ -885,14 +885,14 @@
     if (d.sections.backup) sec(SECTION_NAMES.backup, backupCard(d, true));
     if (d.sections.compare) sec(SECTION_NAMES.compare, compareCard(d, true));
     parts.push('<section><h2>Figures used</h2><div class="table-wrap"><table class="mini"><tbody>' + assumptions(d).map(function (r) { return '<tr><td>' + esc(r[0]) + '</td><td>' + esc(r[1]) + '</td></tr>'; }).join('') + '</tbody></table></div></section>');
-    parts.push('<footer class="r-foot"><p>Made with EnergyLab. Bills follow the slab tariff entered (KSEB rates from the KSERC schedule of tariff for 1 April 2025 to 31 March 2027 where chosen). Solar savings use month-by-month output, net metering or net billing, discounted cash flow, net present value and internal rate of return. Battery backup uses Peukert’s law for lead-acid batteries. ' +
+    parts.push('<footer class="r-foot"><p>Made with JB Energy. Bills follow the slab tariff entered (KSEB rates from the KSERC schedule of tariff for 1 April 2025 to 31 March 2027 where chosen). Solar savings use month-by-month output, net metering or net billing, discounted cash flow, net present value and internal rate of return. Battery backup uses Peukert’s law for lead-acid batteries. ' +
       (d.example ? 'Some figures come from a template and are examples. ' : '') + 'These are estimates from the figures above; tariffs, subsidies and prices change, so check them with your electricity board and suppliers before deciding.</p></footer>');
     return '<article class="report">' + parts.join('') + '</article>';
   }
   STEP_FN.report = function (d) {
     return '<div class="btn-row report-actions"><button type="button" class="primary" data-act="report-download">Download report</button><button type="button" class="secondary" data-act="print">Print or save as PDF</button>' +
       '<button type="button" class="secondary" data-act="csv">Download figures (CSV)</button><button type="button" class="secondary" data-act="export">Save study as a file</button></div>' +
-      '<p class="small muted">The report is a web page you can open on any device, email or print. The CSV opens in Excel or Google Sheets. The study file opens again in EnergyLab.</p>' + reportBody(d);
+      '<p class="small muted">The report is a web page you can open on any device, email or print. The CSV opens in Excel or Google Sheets. The study file opens again in JB Energy.</p>' + reportBody(d);
   };
   var reportCss = null;
   function getReportCss() {
@@ -907,7 +907,7 @@
     }
     function row(a) { return a.map(cell).join(','); }
     function r2(v) { return isFinite(v) ? Math.round(v * 100) / 100 : ''; }
-    var L = [row(['EnergyLab', d.title, dateText(new Date().toISOString())]), ''];
+    var L = [row(['JB Energy', d.title, dateText(new Date().toISOString())]), ''];
     if (d.sections.use) {
       L.push(row(['Electricity use']));
       if (d.use.mode === 'loads') {
@@ -977,7 +977,7 @@
     if (!d || !path) return;
     if (kind === 'text') {
       var v = t.value.slice(0, Number(t.getAttribute('maxlength')) || 120);
-      if (path === 'title') { d.title = v.trim() || 'Energy study'; document.title = d.title + ' · EnergyLab'; touch(d); return; }
+      if (path === 'title') { d.title = v.trim() || 'Energy study'; document.title = d.title + ' · JB Energy'; touch(d); return; }
       setPath(d, path, v); touch(d);
       if (path === 'compare.unit') { if (final) renderStep(); }
       else refreshResults();
@@ -1077,7 +1077,7 @@
     else if (act === 'print') window.print();
     else if (act === 'report-download' && d) {
       getReportCss().then(function (css) {
-        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · EnergyLab report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
+        var html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(d.title) + ' · JB Energy report</title><style>' + css + '</style></head><body>' + reportBody(d) + '</body></html>';
         download(slug(d.title) + '-report.html', html, 'text/html');
       }).catch(function () { toast('The report could not be made. Try again with internet.'); });
     }
@@ -1088,7 +1088,7 @@
     var file = e.target.files && e.target.files[0];
     e.target.value = '';
     if (!file) return;
-    if (file.size > 2e6) { toast('That file is too large to be an EnergyLab study.'); return; }
+    if (file.size > 2e6) { toast('That file is too large to be an JB Energy study.'); return; }
     var reader = new FileReader();
     reader.onload = function () {
       try {
@@ -1096,7 +1096,7 @@
         if (!d || !(data && (data.app === 'EnergyLab' || data.sections))) throw new Error('bad');
         if (find(d.id)) d.id = uid();
         items.push(d); save(); toast('Opened “' + d.title + '”.'); go('#/s/' + d.id + '/overview');
-      } catch (err) { toast('That file is not an EnergyLab study.'); }
+      } catch (err) { toast('That file is not an JB Energy study.'); }
     };
     reader.readAsText(file);
   });

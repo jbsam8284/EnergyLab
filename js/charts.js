@@ -1,4 +1,4 @@
-/* EnergyLab charts: small SVG and HTML builders that return markup (no chart library).
+/* JB Energy charts: small SVG and HTML builders that return markup (no chart library).
    Colours come from CSS classes (s1 … s8) so light and dark themes and the report all work. */
 (function (root) {
   'use strict';

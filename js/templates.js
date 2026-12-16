@@ -1,4 +1,4 @@
-/* EnergyLab tariffs, sunshine data, appliance list and the ready-made examples.
+/* JB Energy tariffs, sunshine data, appliance list and the ready-made examples.
    Figures are realistic Indian values checked in December 2026; every one can be edited in the app. */
 (function (root) {
   'use strict';

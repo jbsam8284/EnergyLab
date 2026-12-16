@@ -1,6 +1,6 @@
-# EnergyLab
+# JB Energy
 
-Work out what electricity really costs you and what solar, a battery or an electric vehicle would save. EnergyLab turns a list of appliances or a KSEB bill into units and rupees, works out the bill slab by slab on any tariff, models rooftop solar month by month over 25 years with net metering, subsidy, panel ageing and tariff rises, sizes an inverter battery for a power cut, and compares the running cost of any two to four options (electric or petrol, grid or solar). Every result comes with a plain-language conclusion and charts, on screen and in the report. It runs entirely in the browser: no server, no database, no sign-in. Studies are saved on the device (browser storage) and can be saved to and opened from a file.
+Work out what electricity really costs you and what solar, a battery or an electric vehicle would save. JB Energy turns a list of appliances or a KSEB bill into units and rupees, works out the bill slab by slab on any tariff, models rooftop solar month by month over 25 years with net metering, subsidy, panel ageing and tariff rises, sizes an inverter battery for a power cut, and compares the running cost of any two to four options (electric or petrol, grid or solar). Every result comes with a plain-language conclusion and charts, on screen and in the report. It runs entirely in the browser: no server, no database, no sign-in. Studies are saved on the device (browser storage) and can be saved to and opened from a file.
 
 ## What it does
 

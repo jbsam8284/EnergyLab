@@ -1,4 +1,4 @@
-/* EnergyLab report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
+/* JB Energy report: always light, like paper. Used for the in-app preview and inside the downloaded report. */
 .report {
   --border: #dfe6e0; --text: #191919; --text-2: #58625a; --soft: #eef2ee; --brand: #2a7a3b; --brand-soft: #e8f4ea;
   --ok: #0a7a2f; --warn: #a35200; --bad: #b3261e; --surface: #fff; --surface-2: #eef2ee;

@@ -1,6 +1,6 @@
 {
-  "name": "EnergyLab",
-  "short_name": "EnergyLab",
+  "name": "JB Energy",
+  "short_name": "JB Energy",
   "description": "Electricity bills on real slab tariffs, rooftop solar payback, inverter battery backup and running-cost comparisons, in rupees, in your browser.",
   "id": "./",
   "start_url": "./",
